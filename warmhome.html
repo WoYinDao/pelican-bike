@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>暖屋 WarmHome — 让家，更懂你</title>
+<meta name="theme-color" content="#fffaf5">
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b3d'/%3E%3Cpath d='M14 34 32 18l18 16v14H14z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--p:0;--ink:#1d1b19;--muted:#6b645c;--bg:#fffaf5;--accent:#ff6b3d;--accent2:#ffb347;--line:#efe4d8;--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:#000;line-height:1.65;overflow-x:hidden}
+main{background:var(--bg);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{position:relative}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--accent);background:#ffeee6;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+h2{font-size:clamp(26px,4.4vw,40px);line-height:1.25;letter-spacing:-.01em;margin-bottom:12px}
+.sub{color:var(--muted);font-size:clamp(15px,2vw,18px);max-width:620px}
+.center{text-align:center}.center .sub{margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(255,107,61,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,107,61,.45)}
+.btn-ghost{background:#fff;border:1px solid var(--line)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,250,245,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background .6s,border-color .6s,color .6s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-style:normal;color:#fff;font-size:15px}
+.nav-links{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.sound{font-size:13px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.sound.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav .btn{padding:8px 16px;font-size:14px}
+@media(max-width:760px){.nav-links,.nav .btn{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:120px 0 80px;background:radial-gradient(900px 500px at 85% 10%,#ffe2d2 0,transparent 60%),radial-gradient(700px 400px at 0% 80%,#fff0d6 0,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.08;letter-spacing:-.02em;margin-bottom:18px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{margin-bottom:28px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:24px}
+.hero-stats span{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:96px}}
+
+/* the camera device — its lens follows you. it's a "feature". */
+.device{position:relative;height:380px;display:grid;place-items:center}
+.device .glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(#ffd0b8,transparent 70%);filter:blur(10px)}
+.cam{position:relative;width:200px;height:200px;border-radius:50%;background:linear-gradient(145deg,#fff,#f1ebe5);box-shadow:0 30px 60px rgba(120,70,40,.18),inset 0 -8px 20px rgba(0,0,0,.05);display:grid;place-items:center;animation:float 6s ease-in-out infinite}
+.lens{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b4a5c,#0d1218 70%);display:grid;place-items:center;box-shadow:inset 0 0 0 6px #1b222b,0 0 0 8px #f6f0ea}
+.iris{width:54px;height:54px;border-radius:50%;background:radial-gradient(#2a6fb0,#123456 70%);display:grid;place-items:center;transition:transform .15s,background 1s}
+.pupil{width:22px;height:22px;border-radius:50%;background:#020406;box-shadow:inset 6px -6px 0 -3px rgba(255,255,255,.35);transition:width .4s,height .4s}
+.led{position:absolute;top:28px;width:8px;height:8px;border-radius:50%;background:#4cd964;box-shadow:0 0 8px #4cd964}
+.stand{width:70px;height:60px;margin-top:-10px;background:linear-gradient(#f1ebe5,#e4dcd4);border-radius:0 0 30px 30px;position:absolute;bottom:40px;z-index:-1}
+.chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.07);white-space:nowrap;animation:float 5s ease-in-out infinite}
+.chip.c1{top:40px;left:0}.chip.c2{top:150px;right:-6px;animation-delay:-2s}.chip.c3{bottom:40px;left:20px;animation-delay:-3.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---------- logos ---------- */
+.logos{padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.logos p{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+.logos .row{display:flex;justify-content:center;flex-wrap:wrap;gap:18px 40px;font-weight:700;color:#b5aca3;font-size:18px}
+
+/* ---------- features ---------- */
+.features{padding:96px 0;background:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.06)}
+.card .ic{width:48px;height:48px;border-radius:14px;background:#ffeee6;display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.fine{display:block;margin-top:10px;font-size:11px;color:#c9c0b7}
+
+/* ---------- steps ---------- */
+.steps{padding:96px 0;background:#f8f3ed}
+.step-list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px;counter-reset:s}
+@media(max-width:860px){.step-list{grid-template-columns:1fr 1fr}}
+.step{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line)}
+.step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;margin-bottom:12px}
+.step h4{font-size:16px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--muted)}
+.step.off{background:#fffdfb;transform:rotate(-.6deg)}
+</style>
+<style>
+/* ---------- testimonials (things start to lean) ---------- */
+.reviews{padding:96px 0;background:#efe9e2}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+@media(max-width:860px){.rv-grid{grid-template-columns:1fr}}
+.rv{background:#fff;border-radius:20px;padding:26px;border:1px solid #e4dbd1}
+.rv .stars{color:#f5a623;letter-spacing:2px;margin-bottom:10px}
+.rv p{font-size:15px;margin-bottom:18px}
+.who{display:flex;align-items:center;gap:12px;font-size:14px}
+.who .av{width:42px;height:42px;border-radius:50%;flex:none;background:linear-gradient(135deg,#ffc6a8,#ff8a5c)}
+.who small{display:block;color:var(--muted);font-size:12px}
+.rv.r2{transform:rotate(.4deg)}
+.rv.r2 .av{filter:grayscale(.6)}
+.rv.r3{transform:rotate(-1.1deg) translateY(6px);background:#fbf9f7}
+.rv.r3 .stars{color:#9a8f86}
+.rv.r3 .av{background:radial-gradient(circle at 50% 40%,#222 0 18%,#d9d2cb 19%);filter:blur(1.2px)}
+
+/* ---------- numbers (something is counting) ---------- */
+.numbers{padding:90px 0;background:#ddd6ce;color:#2b2622}
+.num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;text-align:center}
+@media(max-width:700px){.num-grid{grid-template-columns:1fr}}
+.num b{display:block;font-size:clamp(34px,5vw,48px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.num span{color:#6d645c;font-size:14px}
+.num.bad b{color:#7a1c1c}
+
+/* ---------- pricing (prices stop making sense) ---------- */
+.pricing{padding:96px 0;background:linear-gradient(#cfc7bf,#a89f97);color:#211d1a}
+.pricing .eyebrow{background:#e8dfd6;color:#8a3a22}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px;align-items:stretch}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+.plan{background:#f4efe9;border-radius:22px;padding:30px;border:1px solid #c9bfb5;display:flex;flex-direction:column}
+.plan h3{font-size:18px;margin-bottom:6px}
+.plan .price{font-size:40px;font-weight:800;margin:8px 0 4px}
+.plan .price small{font-size:15px;font-weight:500;color:#6d645c}
+.plan ul{list-style:none;margin:18px 0 26px;flex:1}
+.plan li{padding:7px 0;border-bottom:1px dashed #d6ccc2;font-size:14px}
+.plan li:before{content:"✓  ";color:var(--accent);font-weight:700}
+.plan .btn{justify-content:center}
+.plan.mid{background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.12);transform:scale(1.02)}
+.plan.forever{background:#1a1312;color:#e9dcd2;border-color:#4a1d1a;box-shadow:0 0 0 1px #5a1a16,0 20px 60px rgba(90,10,10,.5)}
+.plan.forever li{border-color:#3b2522}
+.plan.forever li:before{content:"✝  ";color:#b3261e}
+.plan.forever .price{font-family:var(--serif);color:#c62d22}
+.plan.forever .btn{background:#7d1510;color:#fff;box-shadow:0 8px 30px rgba(180,20,10,.4)}
+
+/* ---------- FAQ (answers you didn't want) ---------- */
+.faq{padding:96px 0;background:#2a2421;color:#e8ddd3}
+.faq .eyebrow{background:#3d3430;color:#d98b6f}
+.faq .sub{color:#a3968b}
+.qa{max-width:760px;margin:40px auto 0}
+.q{border-bottom:1px solid #43392f}
+.q button{width:100%;text-align:left;padding:20px 0;font-size:17px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+.q button:after{content:"+";font-weight:400;color:#a3968b;transition:transform .3s}
+.q.open button:after{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .5s ease;color:#b8aca1;font-size:15px}
+.q.open .a{max-height:400px}
+.q .a p{padding:0 0 20px}
+.q .a .late{font-family:var(--serif);color:#d9473b}
+
+/* ---------- live feed (CCTV) ---------- */
+.feed{padding:90px 0 100px;background:#0b0a0a;color:#cfc6bd}
+.feed .eyebrow{background:#1d1716;color:#e05a4c}
+.feed h2{color:#efe6dd}
+.feed .sub{color:#8f857c}
+.monitor{position:relative;margin:40px auto 0;max-width:860px;aspect-ratio:16/10;background:#0e1110;border-radius:6px;overflow:hidden;box-shadow:0 0 0 10px #161616,0 0 0 11px #2a2a2a,0 30px 80px #000}
+.room{position:absolute;inset:0;filter:grayscale(1) contrast(1.15) brightness(.85)}
+.room .wall{position:absolute;inset:0;background:linear-gradient(180deg,#3d433f 0,#2c312e 62%,#1d201e 62.2%,#262a27 100%)}
+.room .door{position:absolute;left:60%;top:16%;width:17%;height:47%;background:linear-gradient(90deg,#060707,#0f1110 60%,#060707);box-shadow:0 0 0 6px #4a514c}
+.room .bed{position:absolute;left:6%;bottom:9%;width:46%;height:24%;background:linear-gradient(#77807a,#565d58);border-radius:8px 8px 3px 3px}
+.room .bed:before{content:"";position:absolute;left:4%;top:-22%;width:24%;height:40%;background:#9aa39c;border-radius:12px}
+.room .bed:after{content:"";position:absolute;left:30%;top:-10%;width:66%;height:44%;background:#6a726c;border-radius:40% 40% 10px 10px}
+.room .lamp{position:absolute;left:54%;bottom:24%;width:5%;height:14%;background:#4d544f;border-radius:40% 40% 2px 2px}
+.figure{position:absolute;left:61.5%;top:17%;width:14%;height:62%;opacity:0;transform-origin:50% 100%;transition:opacity .2s}
+.figure svg{width:100%;height:100%}
+.feed-noise{position:absolute;inset:0;width:100%;height:100%;opacity:.13;mix-blend-mode:screen}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);pointer-events:none}
+.osd{position:absolute;inset:0;padding:14px 16px;font:600 clamp(10px,1.8vw,15px)/1.4 ui-monospace,Menlo,Consolas,monospace;color:#e9f1e9;text-shadow:0 0 4px #000;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.osd .top,.osd .bot{display:flex;justify-content:space-between}
+.rec{color:#ff3b30}.rec:before{content:"● ";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.osd .count.alert{color:#ff3b30}
+.feed-caption{text-align:center;margin-top:22px;font-size:14px;color:#6f665e;min-height:1.6em;font-family:var(--serif)}
+</style>
+<style>
+/* ---------- day turns to dusk: friendly overrides ---------- */
+.rv.r3 .av{background:radial-gradient(circle at 50% 50%,#fff 0 40%,#e9e4dc 41%);filter:none;display:grid;place-items:center;font-size:20px}
+.rv.r3 .stars{color:#f5a623}
+.numbers{background:#f1e6dc}
+.num.bad b{color:#d9622b}
+.pricing{background:linear-gradient(#f7d9c4,#f0b9a0);color:#3a2418}
+.pricing .eyebrow{background:#fff3ea;color:#c0532a}
+.plan.forever{background:linear-gradient(160deg,#fffbe8,#ffe9b8);color:#3a2a10;border:2px dashed #f0a830;box-shadow:0 20px 50px rgba(240,160,40,.25)}
+.plan.forever li{border-color:#f2d9a0}
+.plan.forever li:before{content:"🐟  ";color:inherit}
+.plan.forever .price{font-family:inherit;color:#e07a10;font-size:34px}
+.plan.forever .btn{background:#ffb347;color:#3a2a10;box-shadow:0 8px 24px rgba(255,179,71,.45)}
+.faq{background:linear-gradient(#5b4a7a,#3a3360);color:#eee8ff}
+.faq .eyebrow{background:#4a3f6e;color:#ffc98a}
+.faq .sub{color:#c7bfe6}
+.q{border-color:#6a5f92}
+.q .a{color:#d8d0f2}
+.q .a .late{font-family:inherit;color:#ffc98a}
+.feed{background:#141a33}
+.feed .eyebrow{background:#222a4d;color:#8fb4ff}
+.feed .sub{color:#9aa6cc}
+.feed-caption{font-family:inherit;color:#9aa6cc}
+.pfig{position:absolute;bottom:8%;width:30%;left:80%;opacity:0;filter:grayscale(1) brightness(1.6) contrast(.9)}
+.pfig svg{width:100%;height:auto;overflow:visible}
+.pfig .wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- night: follow the footprints ---------- */
+.night{padding:110px 0 130px;background:linear-gradient(#141a33,#0b1026);color:#dfe6ff;text-align:center}
+.stars-bg{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 15%,#fff,transparent),radial-gradient(1px 1px at 85% 70%,#fff,transparent),radial-gradient(1.2px 1.2px at 50% 40%,#fff,transparent),radial-gradient(1px 1px at 60% 85%,#fff,transparent),radial-gradient(1.4px 1.4px at 20% 88%,#fff,transparent);opacity:.7;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.35}}
+.moon{position:absolute;top:60px;right:10%;width:70px;height:70px;border-radius:50%;box-shadow:-14px 8px 0 0 #fff3c4;transform:rotate(-20deg)}
+.story{position:relative;max-width:620px;margin:0 auto;font-size:clamp(18px,2.8vw,22px);line-height:2}
+.story p{margin-bottom:1.6em;opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1s}
+.story p.in{opacity:1;transform:none}
+.story .hl{color:#ffc98a;font-weight:700}
+.story .big{display:block;font-size:1.6em;line-height:1.4;color:#fff}
+.prints{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.print{position:absolute;width:42px;opacity:0;transition:opacity 1.2s}
+.print.in{opacity:.55}
+.feather{position:absolute;top:-40px;font-size:22px;opacity:.8;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(calc(100% + 1400px)) rotate(540deg)}}
+
+/* ---------- finale: lights on ---------- */
+.final{position:relative;height:360vh;background:#0b1026}
+.final .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.headlight{position:absolute;left:50%;top:58%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,#fffbe6 0 5%,rgba(255,240,180,.75) 9%,rgba(255,230,150,.22) 30%,transparent 68%);transform:scale(calc(.3 + var(--f,0) * 2.4));opacity:calc(var(--f,0) * 2)}
+.countdown{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:clamp(22px,4vw,34px);font-weight:700;text-align:center;padding:0 20px}
+.countdown div{position:absolute;opacity:0;transition:opacity .5s,transform .5s;transform:scale(.9)}
+.countdown div.on{opacity:1;transform:none}
+.countdown .num3{font-size:2.4em}
+.day{position:absolute;inset:0;opacity:var(--day,0);transition:opacity .4s}
+.day .sky{position:absolute;inset:0;background:linear-gradient(#6ec6ff 0%,#b8e4ff 55%,#e8f6ff 100%)}
+.day .sun{position:absolute;top:8%;right:12%;width:70px;height:70px;border-radius:50%;background:#FFE566;box-shadow:0 0 40px #FFD700;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.cloud{position:absolute;background:#fff;border-radius:50px;opacity:.9;animation:cloudMove linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cl1{width:90px;height:32px;top:12%;animation-duration:28s}.cl1:before{width:45px;height:45px;top:-22px;left:12px}.cl1:after{width:55px;height:55px;top:-28px;left:38px}
+.cl2{width:110px;height:36px;top:22%;animation-duration:40s;animation-delay:-18s}.cl2:before{width:50px;height:50px;top:-24px;left:18px}.cl2:after{width:60px;height:60px;top:-30px;left:48px}
+@keyframes cloudMove{from{transform:translateX(110vw)}to{transform:translateX(-200px)}}
+.ground{position:absolute;bottom:0;left:0;width:200%;height:22%;background:linear-gradient(#7CB342,#558B2F);animation:scrollBg 4s linear infinite}
+.road{position:absolute;bottom:0;left:0;width:200%;height:12%;background:#555;animation:scrollBg 3s linear infinite}
+.road:after{content:"";position:absolute;top:45%;left:0;width:100%;height:4px;background:repeating-linear-gradient(90deg,#FFD54F 0 40px,transparent 40px 80px)}
+@keyframes scrollBg{to{transform:translateX(-50%)}}
+.rider{position:absolute;bottom:8%;left:50%;width:min(320px,80vw);aspect-ratio:320/280;transform:translateX(-50%);animation:bob .6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-4px)}}
+.rider svg{width:100%;height:100%;overflow:visible}
+.rider .wheel{transform-box:fill-box;transform-origin:center;animation:spin 1.2s linear infinite}
+.leg-l{transform-origin:78px 168px;animation:pedalL 1.2s linear infinite}
+.leg-r{transform-origin:78px 168px;animation:pedalR 1.2s linear infinite}
+@keyframes pedalL{0%,100%{transform:rotate(35deg)}50%{transform:rotate(-35deg)}}
+@keyframes pedalR{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(35deg)}}
+.pedal-arm{transform-origin:78px 195px;animation:spin 1.2s linear infinite}
+.wing{transform-origin:95px 130px;animation:flap 1.5s ease-in-out infinite}
+@keyframes flap{50%{transform:rotate(-12deg)}}
+.pouch{transform-origin:148px 148px;animation:wob 2s ease-in-out infinite}
+@keyframes wob{50%{transform:scaleY(1.08)}}
+.pouch.gulp{animation:gulp .5s ease}
+@keyframes gulp{40%{transform:scale(1.35,1.3)}}
+.reveal{position:absolute;top:13%;left:0;right:0;text-align:center;padding:0 20px;color:#1d2b3a;opacity:var(--day,0)}
+.reveal h2{font-size:clamp(30px,6vw,52px);margin-bottom:6px}
+.reveal p{font-size:clamp(15px,2.2vw,19px);color:#2f4a63;margin-bottom:16px}
+.feed-btn{background:#ff8a3d;color:#fff;padding:12px 22px;border-radius:99px;font-weight:700;box-shadow:0 8px 24px rgba(255,138,61,.4);transition:transform .15s}
+.feed-btn:active{transform:scale(.95)}
+.fed{display:block;margin-top:8px;font-size:14px;color:#2f4a63;min-height:1.5em}
+.fish{position:absolute;font-size:28px;pointer-events:none;z-index:5;transition:transform .7s cubic-bezier(.3,-.3,.6,1),opacity .2s .6s}
+.end{background:#558B2F;color:#eaf6dc;text-align:center;padding:60px 20px 70px;font-size:14px}
+.end button{margin-top:16px;color:#fff;border:1px solid rgba(255,255,255,.5);padding:10px 20px;border-radius:99px}
+
+/* nav follows the time of day */
+body.lvl3 .nav{background:rgba(70,58,110,.85);border-color:#6a5f92;color:#eee8ff}
+body.lvl3 .nav-links{color:#c7bfe6}
+body.lvl3 .sound{background:#4a3f6e;border-color:#6a5f92;color:#eee8ff}
+body.lvl4 .nav{background:rgba(14,19,42,.85);border-color:#26305a}
+body.dawn .nav{background:rgba(255,250,245,.85);border-color:var(--line);color:var(--ink)}
+body.dawn .nav-links{color:var(--muted)}
+body.dawn .sound{background:#fff;border-color:var(--line);color:var(--ink)}
+
+/* ---------- chat widget ---------- */
+.chat{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:min(320px,calc(100vw - 32px))}
+.bubble{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:12px 14px;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.12);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .35s,transform .35s;position:relative;pointer-events:none}
+.bubble.show{opacity:1;transform:none;pointer-events:auto}
+.bubble .x{position:absolute;top:2px;right:8px;color:#bbb;font-size:14px}
+.bubble b{display:block;font-size:12px;color:var(--accent);margin-bottom:2px}
+.launch{width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;font-size:24px;display:grid;place-items:center;box-shadow:0 10px 26px rgba(255,107,61,.45)}
+@media (prefers-reduced-motion:reduce){.feather,.stars-bg{animation:none}}
+</style>
+</head>
+
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>⌂</i><span id="logoText">暖屋</span></a>
+    <div class="nav-links" id="navLinks"><a href="#features">产品</a><a href="#how">安装</a><a href="#pricing">价格</a><a href="#faq">常见问题</a></div>
+    <div class="nav-right">
+      <button class="sound" id="soundBtn" aria-pressed="false">♪ 沉浸模式</button>
+      <a class="btn btn-primary" href="#pricing">免费试用</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- 1. HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">全新 WarmHome 3 · 现已发售</span>
+      <h1 id="heroTitle">让家，<em>更懂你</em>。</h1>
+      <p class="sub" id="heroSub">暖屋 AI 家庭守护系统，7×24 小时安静地陪伴你的家人。识别、提醒、守护——你不在的时候，它一直都在。</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#pricing">免费试用 30 天 →</a>
+        <a class="btn btn-ghost" href="#features">了解更多</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>200万+</b><span>家庭的选择</span></div>
+        <div><b>99.98%</b><span>在线率</span></div>
+        <div><b>4.9 ★</b><span>应用商店评分</span></div>
+      </div>
+    </div>
+    <div class="device" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="cam"><div class="led" id="led"></div><div class="lens"><div class="iris" id="heroIris"><div class="pupil" id="heroPupil"></div></div></div></div>
+      <div class="stand"></div>
+      <div class="chip c1">✓ 已识别：妈妈</div>
+      <div class="chip c2">🌙 夜间模式已开启</div>
+      <div class="chip c3">🔒 前门已上锁</div>
+    </div>
+  </div>
+</header>
+
+<div class="logos">
+  <p>受到全国 200 万个家庭与以下媒体的信赖</p>
+  <div class="row"><span>家居周刊</span><span>TechNow</span><span>新生活</span><span>智居 Daily</span><span>栖息杂志</span></div>
+</div>
+
+<!-- 2. FEATURES -->
+<section class="features" id="features">
+  <div class="wrap center">
+    <span class="eyebrow">核心功能</span>
+    <h2>比你更了解你的家</h2>
+    <p class="sub">无需复杂设置。插上电源，暖屋就会开始学习你的作息、你的习惯、你的家人。</p>
+    <div class="grid3" style="text-align:left">
+      <div class="card"><div class="ic">👁</div><h3>全天候守护</h3><p>4K 超清画质，170° 超广角，夜视距离 15 米。家里每一个角落都在视线之内。</p></div>
+      <div class="card"><div class="ic">🧠</div><h3>AI 家人识别</h3><p>自动识别每一位家庭成员，并为他们建立专属档案。陌生人出现时立即提醒你。<span class="fine">*识别结果可能包含一只鸟。</span></p></div>
+      <div class="card"><div class="ic">🌙</div><h3>安心夜间模式</h3><p>你睡着之后，暖屋会继续醒着。它会轻轻地帮你确认，冰箱里的鱼都还在。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. HOW IT WORKS — step 4 -->
+<section class="steps" id="how">
+  <div class="wrap center">
+    <span class="eyebrow">四步完成安装</span>
+    <h2>五分钟，开始守护</h2>
+    <p class="sub">不需要专业人员上门。当然，如果你需要，我们也可以上门。</p>
+    <div class="step-list" style="text-align:left">
+      <div class="step"><b>1</b><h4>开箱</h4><p>取出设备，放在你最常待的房间。</p></div>
+      <div class="step"><b>2</b><h4>连接</h4><p>下载暖屋 App，扫码连接家中 Wi-Fi。</p></div>
+      <div class="step"><b>3</b><h4>认识家人</h4><p>让每位家庭成员对着镜头微笑三秒。</p></div>
+      <div class="step off"><b>4</b><h4>准备一条鱼</h4><p>在设备旁边放一条鱼。别问为什么，放就对了。</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 4. REVIEWS — something odd at night -->
+<section class="reviews" data-lvl="1">
+  <div class="wrap center">
+    <span class="eyebrow">用户评价</span>
+    <h2>他们再也离不开暖屋了</h2>
+    <p class="sub">来自真实用户的真实声音。</p>
+    <div class="rv-grid" style="text-align:left">
+      <div class="rv"><div class="stars">★★★★★</div><p>出差的时候打开 App 就能看到孩子在写作业，特别安心。安装也很简单，十分钟就搞定了。</p><div class="who"><div class="av"></div><div>林女士<small>杭州 · 使用 2 年</small></div></div></div>
+      <div class="rv r2"><div class="stars">★★★★★</div><p>自从装了暖屋，晚上再也不用担心了。只是有时候半夜，客厅里会传来“叮铃铃”的声音，很像自行车铃。应该是我听错了。</p><div class="who"><div class="av"></div><div>陈先生<small>成都 · 使用 3 年</small></div></div></div>
+      <div class="rv r3"><div class="stars">★★★★☆</div><p>我妻子说半夜看到走廊里有个白色的东西“嗖”地一下过去了，还挺快。我说是摄像头反光。<br><br>可第二天，地板上有一串……鸭掌印？<br><br>而且冰箱里的鱼少了三条。</p><div class="who"><div class="av">🪶</div><div>周先生<small>扣一星：鱼还在少</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. NUMBERS -->
+<section class="numbers" data-lvl="2">
+  <div class="wrap center">
+    <h2>每一天，都在守护</h2>
+    <div class="num-grid">
+      <div class="num"><b data-count="2184033">0</b><span>个家庭正在被守护</span></div>
+      <div class="num"><b data-count="61320">0</b><span>小时连续录像（今天）</span></div>
+      <div class="num bad"><b id="fishGone">0</b><span id="fishLabel">条鱼不翼而飞</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PRICING -->
+<section class="pricing" id="pricing" data-lvl="2">
+  <div class="wrap center">
+    <span class="eyebrow">简单透明的价格</span>
+    <h2>选择适合你的守护方式</h2>
+    <p class="sub" style="color:#6a4030">所有方案均包含 30 天免费试用，另附赠一份惊喜（它会自己来）。</p>
+    <div class="plans" style="text-align:left">
+      <div class="plan"><h3>基础版</h3><p style="color:#6d645c;font-size:14px">适合小户型</p><div class="price">¥99<small>/月</small></div><ul><li>1 台摄像头</li><li>7 天云端录像</li><li>家人识别（最多 4 人）</li></ul><a class="btn btn-ghost" href="#faq">开始试用</a></div>
+      <div class="plan mid"><h3>家庭版 · 最受欢迎</h3><p style="color:#6d645c;font-size:14px">适合三代同堂</p><div class="price">¥199<small>/月</small></div><ul><li>无限摄像头</li><li>永久云端录像</li><li>家人识别（不限人数）</li><li>夜间安心模式</li></ul><a class="btn btn-primary" href="#faq">开始试用</a></div>
+      <div class="plan forever"><h3>惊喜版</h3><p style="color:#8a6a30;font-size:14px">据说非常受欢迎</p><div class="price">一条鱼<small> / 天</small></div><ul><li>一位神秘的夜间守护者</li><li>自带交通工具</li><li>嘴很大，能装很多东西</li><li>不会说话，但会按铃</li></ul><a class="btn" href="#faq">它已经在路上了</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ — dusk -->
+<section class="faq" id="faq" data-lvl="3">
+  <div class="wrap center">
+    <span class="eyebrow">常见问题</span>
+    <h2>你可能想问</h2>
+    <p class="sub">天快黑了。有些问题，我们也在找答案。</p>
+    <div class="qa" style="text-align:left">
+      <div class="q open"><button>暖屋支持哪些设备？</button><div class="a"><p>支持 iOS 14 及以上、Android 9 及以上的手机，以及大部分智能电视与平板。</p></div></div>
+      <div class="q"><button>为什么半夜会听到自行车铃声？</button><div class="a"><p>那不是自行车铃声。<br><span class="late">……好吧，那就是自行车铃声。</span></p></div></div>
+      <div class="q"><button>为什么摄像头上粘着羽毛？</button><div class="a"><p>我们的工程师也很想知道。目前已知：羽毛是白色的，很软，闻起来有一点点海水味。</p></div></div>
+      <div class="q"><button>我家冰箱里的鱼到底去哪了？</button><div class="a"><p class="late">请继续往下看。答案就在页面最底下。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. LIVE FEED — something rides through the living room -->
+<section class="feed" id="feed" data-lvl="4">
+  <div class="wrap center">
+    <span class="eyebrow">实时演示</span>
+    <h2>看看暖屋眼中的家</h2>
+    <p class="sub">这是今晚的实时画面。注意看，别眨眼。</p>
+    <div class="monitor">
+      <div class="room"><div class="wall"></div><div class="door"></div><div class="lamp"></div><div class="bed"></div></div>
+      <div class="pfig" id="pfig"><svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+      <!-- bike frame -->
+      <g id="frame" fill="none" stroke="#2C3E50" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M78 195 L130 130 L175 195"/>
+        <path d="M130 130 L175 110"/>
+        <path d="M175 110 L210 195"/>
+        <path d="M175 110 L155 95"/>
+        <path d="M78 195 L55 195"/>
+        <!-- seat post -->
+        <path d="M130 130 L125 105"/>
+        <!-- handlebar -->
+        <path d="M155 95 L145 85 M155 95 L165 88"/>
+      </g>
+      <!-- seat -->
+      <ellipse cx="122" cy="100" rx="18" ry="6" fill="#5D4037"/>
+      <!-- crank / pedal arm -->
+      <g class="pedal-arm">
+        <line x1="78" y1="195" x2="78" y2="175" stroke="#37474F" stroke-width="3" stroke-linecap="round"/>
+        <rect x="68" y="170" width="20" height="6" rx="2" fill="#78909C"/>
+      </g>
+      <!-- rear wheel -->
+      <g class="wheel wheel-r">
+        <circle cx="78" cy="195" r="38" fill="none" stroke="#212121" stroke-width="5"/>
+        <circle cx="78" cy="195" r="34" fill="none" stroke="#424242" stroke-width="2"/>
+        <g stroke="#757575" stroke-width="1.5">
+          <line x1="78" y1="195" x2="78" y2="157"/>
+          <line x1="78" y1="195" x2="78" y2="233"/>
+          <line x1="78" y1="195" x2="40" y2="195"/>
+          <line x1="78" y1="195" x2="116" y2="195"/>
+          <line x1="78" y1="195" x2="51" y2="168"/>
+          <line x1="78" y1="195" x2="105" y2="222"/>
+          <line x1="78" y1="195" x2="105" y2="168"/>
+          <line x1="78" y1="195" x2="51" y2="222"/>
+        </g>
+        <circle cx="78" cy="195" r="6" fill="#78909C"/>
+      </g>
+      <!-- front wheel -->
+      <g transform="translate(132,0)"><g class="wheel wheel-f">
+        <circle cx="78" cy="195" r="38" fill="none" stroke="#212121" stroke-width="5"/>
+        <circle cx="78" cy="195" r="34" fill="none" stroke="#424242" stroke-width="2"/>
+        <g stroke="#757575" stroke-width="1.5">
+          <line x1="78" y1="195" x2="78" y2="157"/>
+          <line x1="78" y1="195" x2="78" y2="233"/>
+          <line x1="78" y1="195" x2="40" y2="195"/>
+          <line x1="78" y1="195" x2="116" y2="195"/>
+          <line x1="78" y1="195" x2="51" y2="168"/>
+          <line x1="78" y1="195" x2="105" y2="222"/>
+          <line x1="78" y1="195" x2="105" y2="168"/>
+          <line x1="78" y1="195" x2="51" y2="222"/>
+        </g>
+        <circle cx="78" cy="195" r="6" fill="#78909C"/>
+      </g></g>
+      <!-- legs (behind body a bit) -->
+      <g class="leg-r">
+        <path d="M100 145 L95 175 L78 195" fill="none" stroke="#F5E6C8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="74" cy="200" rx="10" ry="5" fill="#FF8A65"/>
+      </g>
+      <g class="leg-l">
+        <path d="M108 145 L115 170 L90 185" fill="none" stroke="#FFF8E7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="88" cy="188" rx="10" ry="5" fill="#FF7043"/>
+      </g>
+      <!-- pelican body -->
+      <ellipse cx="115" cy="125" rx="32" ry="28" fill="#FFF8E1"/>
+      <!-- wing -->
+      <g class="wing">
+        <ellipse cx="100" cy="120" rx="28" ry="16" fill="#FFFDE7" stroke="#FFE082" stroke-width="1.5" transform="rotate(-20 100 120)"/>
+        <path d="M80 115 Q70 125 78 135" fill="none" stroke="#FFE082" stroke-width="1.2"/>
+        <path d="M88 112 Q78 124 86 134" fill="none" stroke="#FFE082" stroke-width="1.2"/>
+      </g>
+      <!-- pouch (big throat pouch) -->
+      <g class="pouch">
+        <ellipse cx="148" cy="148" rx="22" ry="20" fill="#FFF3E0" stroke="#FFCC80" stroke-width="1.5"/>
+        <ellipse cx="148" cy="152" rx="14" ry="10" fill="#FFE0B2" opacity=".6"/>
+      </g>
+      <!-- neck -->
+      <path d="M130 115 Q145 100 155 115" fill="none" stroke="#FFF8E1" stroke-width="14" stroke-linecap="round"/>
+      <!-- head -->
+      <ellipse cx="168" cy="108" rx="18" ry="16" fill="#FFFDE7"/>
+      <!-- beak -->
+      <path d="M180 108 L215 112 L180 118 Q185 113 180 108" fill="#FFB74D" stroke="#F57C00" stroke-width="1"/>
+      <line x1="180" y1="113" x2="210" y2="112" stroke="#E65100" stroke-width="1"/>
+      <!-- eye -->
+      <circle cx="172" cy="104" r="4.5" fill="#fff"/>
+      <circle cx="173" cy="104" r="2.5" fill="#212121"/>
+      <circle cx="174" cy="103" r="1" fill="#fff"/>
+      <!-- crest tuft -->
+      <path d="M158 95 Q155 82 162 88 Q160 78 168 85" fill="none" stroke="#FFE082" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- arm on handlebar -->
+      <path d="M125 120 Q145 105 155 95" fill="none" stroke="#FFF8E1" stroke-width="8" stroke-linecap="round"/>
+      <!-- tail feathers -->
+      <path d="M85 130 Q70 125 65 140 Q75 135 85 138" fill="#FFFDE7" stroke="#FFE082" stroke-width="1"/>
+      <path d="M88 138 Q72 140 68 152 Q80 145 90 145" fill="#FFF8E1" stroke="#FFE082" stroke-width="1"/>
+    </svg></div>
+      <canvas class="feed-noise" id="feedNoise" width="160" height="100"></canvas>
+      <div class="scan"></div>
+      <div class="osd">
+        <div class="top"><span class="rec">REC</span><span id="osdTime">--</span></div>
+        <div class="bot"><span>CAM 03 · 客厅</span><span class="count" id="osdCount">人数：1</span></div>
+      </div>
+    </div>
+    <p class="feed-caption" id="feedCaption">画面中一切正常。</p>
+  </div>
+</section>
+
+<!-- 9. NIGHT — follow the footprints -->
+<section class="night" id="night" data-lvl="4">
+  <div class="stars-bg"></div><div class="moon"></div>
+  <div class="prints" id="prints"></div>
+  <div class="wrap story" id="story">
+    <p>嘘——</p>
+    <p>你已经往下滑了 <span class="hl" id="tSpent">0</span> 秒。<br>这段时间，它大概骑了 <span class="hl" id="tMeters">0</span> 米。</p>
+    <p>地上有一串脚印。<br>不大，扁扁的，带蹼。</p>
+    <p>还有几根白色的羽毛，<br>和一点点鱼腥味。</p>
+    <p>跟着脚印走。</p>
+    <p><span class="big">它好像……要来见你了。</span></p>
+  </div>
+</section>
+
+<!-- 10. FINALE — lights on -->
+<section class="final" id="final" data-lvl="5">
+  <div class="stage">
+    <div class="headlight" id="headlight"></div>
+    <div class="countdown" id="countdown">
+      <div>远处有一束小小的光。</div>
+      <div>叮铃铃——🔔</div>
+      <div>它来了！准备好了吗？</div>
+      <div class="num3">3</div>
+      <div class="num3">2</div>
+      <div class="num3">1</div>
+    </div>
+    <div class="day" id="day">
+      <div class="sky"></div><div class="sun"></div>
+      <div class="cloud cl1"></div><div class="cloud cl2"></div>
+      <div class="ground"></div><div class="road"></div>
+      <div class="reveal">
+        <h2>惊喜！🎉</h2>
+        <p>一直守护你家的，是一只会骑车的鹈鹕。<br>它不偷看。它只是……偷鱼。</p>
+        <button class="feed-btn" id="feedBtn">给它一条鱼 🐟</button>
+        <span class="fed" id="fed"></span>
+      </div>
+      <div class="rider" id="rider"><svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+      <!-- bike frame -->
+      <g id="frame" fill="none" stroke="#2C3E50" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M78 195 L130 130 L175 195"/>
+        <path d="M130 130 L175 110"/>
+        <path d="M175 110 L210 195"/>
+        <path d="M175 110 L155 95"/>
+        <path d="M78 195 L55 195"/>
+        <!-- seat post -->
+        <path d="M130 130 L125 105"/>
+        <!-- handlebar -->
+        <path d="M155 95 L145 85 M155 95 L165 88"/>
+      </g>
+      <!-- seat -->
+      <ellipse cx="122" cy="100" rx="18" ry="6" fill="#5D4037"/>
+      <!-- crank / pedal arm -->
+      <g class="pedal-arm">
+        <line x1="78" y1="195" x2="78" y2="175" stroke="#37474F" stroke-width="3" stroke-linecap="round"/>
+        <rect x="68" y="170" width="20" height="6" rx="2" fill="#78909C"/>
+      </g>
+      <!-- rear wheel -->
+      <g class="wheel wheel-r">
+        <circle cx="78" cy="195" r="38" fill="none" stroke="#212121" stroke-width="5"/>
+        <circle cx="78" cy="195" r="34" fill="none" stroke="#424242" stroke-width="2"/>
+        <g stroke="#757575" stroke-width="1.5">
+          <line x1="78" y1="195" x2="78" y2="157"/>
+          <line x1="78" y1="195" x2="78" y2="233"/>
+          <line x1="78" y1="195" x2="40" y2="195"/>
+          <line x1="78" y1="195" x2="116" y2="195"/>
+          <line x1="78" y1="195" x2="51" y2="168"/>
+          <line x1="78" y1="195" x2="105" y2="222"/>
+          <line x1="78" y1="195" x2="105" y2="168"/>
+          <line x1="78" y1="195" x2="51" y2="222"/>
+        </g>
+        <circle cx="78" cy="195" r="6" fill="#78909C"/>
+      </g>
+      <!-- front wheel -->
+      <g transform="translate(132,0)"><g class="wheel wheel-f">
+        <circle cx="78" cy="195" r="38" fill="none" stroke="#212121" stroke-width="5"/>
+        <circle cx="78" cy="195" r="34" fill="none" stroke="#424242" stroke-width="2"/>
+        <g stroke="#757575" stroke-width="1.5">
+          <line x1="78" y1="195" x2="78" y2="157"/>
+          <line x1="78" y1="195" x2="78" y2="233"/>
+          <line x1="78" y1="195" x2="40" y2="195"/>
+          <line x1="78" y1="195" x2="116" y2="195"/>
+          <line x1="78" y1="195" x2="51" y2="168"/>
+          <line x1="78" y1="195" x2="105" y2="222"/>
+          <line x1="78" y1="195" x2="105" y2="168"/>
+          <line x1="78" y1="195" x2="51" y2="222"/>
+        </g>
+        <circle cx="78" cy="195" r="6" fill="#78909C"/>
+      </g></g>
+      <!-- legs (behind body a bit) -->
+      <g class="leg-r">
+        <path d="M100 145 L95 175 L78 195" fill="none" stroke="#F5E6C8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="74" cy="200" rx="10" ry="5" fill="#FF8A65"/>
+      </g>
+      <g class="leg-l">
+        <path d="M108 145 L115 170 L90 185" fill="none" stroke="#FFF8E7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="88" cy="188" rx="10" ry="5" fill="#FF7043"/>
+      </g>
+      <!-- pelican body -->
+      <ellipse cx="115" cy="125" rx="32" ry="28" fill="#FFF8E1"/>
+      <!-- wing -->
+      <g class="wing">
+        <ellipse cx="100" cy="120" rx="28" ry="16" fill="#FFFDE7" stroke="#FFE082" stroke-width="1.5" transform="rotate(-20 100 120)"/>
+        <path d="M80 115 Q70 125 78 135" fill="none" stroke="#FFE082" stroke-width="1.2"/>
+        <path d="M88 112 Q78 124 86 134" fill="none" stroke="#FFE082" stroke-width="1.2"/>
+      </g>
+      <!-- pouch (big throat pouch) -->
+      <g class="pouch">
+        <ellipse cx="148" cy="148" rx="22" ry="20" fill="#FFF3E0" stroke="#FFCC80" stroke-width="1.5"/>
+        <ellipse cx="148" cy="152" rx="14" ry="10" fill="#FFE0B2" opacity=".6"/>
+      </g>
+      <!-- neck -->
+      <path d="M130 115 Q145 100 155 115" fill="none" stroke="#FFF8E1" stroke-width="14" stroke-linecap="round"/>
+      <!-- head -->
+      <ellipse cx="168" cy="108" rx="18" ry="16" fill="#FFFDE7"/>
+      <!-- beak -->
+      <path d="M180 108 L215 112 L180 118 Q185 113 180 108" fill="#FFB74D" stroke="#F57C00" stroke-width="1"/>
+      <line x1="180" y1="113" x2="210" y2="112" stroke="#E65100" stroke-width="1"/>
+      <!-- eye -->
+      <circle cx="172" cy="104" r="4.5" fill="#fff"/>
+      <circle cx="173" cy="104" r="2.5" fill="#212121"/>
+      <circle cx="174" cy="103" r="1" fill="#fff"/>
+      <!-- crest tuft -->
+      <path d="M158 95 Q155 82 162 88 Q160 78 168 85" fill="none" stroke="#FFE082" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- arm on handlebar -->
+      <path d="M125 120 Q145 105 155 95" fill="none" stroke="#FFF8E1" stroke-width="8" stroke-linecap="round"/>
+      <!-- tail feathers -->
+      <path d="M85 130 Q70 125 65 140 Q75 135 85 138" fill="#FFFDE7" stroke="#FFE082" stroke-width="1"/>
+      <path d="M88 138 Q72 140 68 152 Q80 145 90 145" fill="#FFF8E1" stroke="#FFE082" stroke-width="1"/>
+    </svg></div>
+    </div>
+  </div>
+</section>
+
+<footer class="end">
+  <div>© 暖屋 WarmHome · 由一只鹈鹕 24 小时守护</div>
+  <div style="margin-top:6px;opacity:.8">本网站制作过程中没有任何鹈鹕受到伤害（鱼除外）。</div>
+  <button id="backTop">回到顶部 ↑</button>
+</footer>
+</main>
+
+<div class="chat" id="chat">
+  <div class="bubble" id="bubble"><button class="x" id="bubbleX" aria-label="关闭">×</button><b id="bubbleName">小暖 · 在线客服</b><span id="bubbleText"></span></div>
+  <button class="launch" id="launch" aria-label="客服">💬</button>
+</div>
+
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const body = document.body;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const pad = n => String(n).padStart(2, '0');
+const hhmm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+const rnd = (a, b) => a + Math.random() * (b - a);
+const T0 = Date.now();
+let P = 0, lvl = 0, reachedEnd = false;
+const ptr = { x: innerWidth / 2, y: innerHeight * .45 };
+addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; }, { passive: true });
+addEventListener('touchstart', e => { const t = e.touches[0]; if (t) { ptr.x = t.clientX; ptr.y = t.clientY; } }, { passive: true });
+
+const local = el => { const r = el.getBoundingClientRect(), span = r.height - innerHeight; return span > 0 ? clamp(-r.top / span) : 0; };
+const across = el => { const r = el.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight + r.height)); };
+
+/* ---------- time of day: title, favicon, nav ---------- */
+const titles = ['暖屋 WarmHome — 让家，更懂你', '暖屋 WarmHome — 让家，更懂你', '暖屋 — 让家，更懂……鱼？', '暖屋 — 叮铃铃 🔔', '暖屋 — 有什么东西来了 🚲', '暖屋 — 叮铃铃，它到了 🚲'];
+const themeColors = ['#fffaf5', '#fffaf5', '#f7d9c4', '#5b4a7a', '#141a33', '#0b1026'];
+const bikeIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%9A%B2%3C/text%3E%3C/svg%3E";
+const homeIcon = $('#favicon').href;
+const lvlSections = $$('[data-lvl]');
+function setLevel(n) {
+  if (n === lvl) return;
+  lvl = n;
+  for (let i = 1; i <= 5; i++) body.classList.toggle('lvl' + i, n >= i);
+  document.title = titles[n];
+  $('meta[name=theme-color]').content = themeColors[n];
+  $('#favicon').href = n >= 4 ? bikeIcon : homeIcon;
+  $('#led').style.cssText = n >= 3 ? 'background:#ffb347;box-shadow:0 0 10px #ffb347' : '';
+}
+function levelFromScroll() {
+  let n = 0;
+  for (const s of lvlSections) if (s.getBoundingClientRect().top < innerHeight * .55) n = Math.max(n, +s.dataset.lvl);
+  setLevel(n);
+}
+
+/* ---------- hero camera: "smart tracking" ---------- */
+const heroIris = $('#heroIris');
+function heroTrack() {
+  const r = heroIris.getBoundingClientRect();
+  if (r.bottom < 0) return;
+  const dx = ptr.x - (r.left + r.width / 2), dy = ptr.y - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(16, d / 20);
+  heroIris.style.transform = 'translate(' + (dx / d * k) + 'px,' + (dy / d * k) + 'px)';
+}
+function afterParty() { // once you've met it, the top of the page knows
+  $('#heroTitle').innerHTML = '你又<em>回来了</em>！';
+  $('#heroSub').textContent = '它很高兴你回来。它还想再要一条鱼。';
+  const chips = ['✓ 已识别：鹈鹕', '🚲 它刚骑车出门', '🐟 冰箱：空'];
+  $$('.chip').forEach((c, i) => c.textContent = chips[i]);
+}
+
+/* ---------- counters ---------- */
+const counted = new WeakSet();
+let fishGone = 0;
+function counters() {
+  $$('[data-count]').forEach(el => {
+    if (counted.has(el) || el.getBoundingClientRect().top > innerHeight * .9) return;
+    counted.add(el);
+    const to = +el.dataset.count, t0 = performance.now();
+    (function step(t) { const k = clamp((t - t0) / 1800); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('zh-CN'); if (k < 1) requestAnimationFrame(step); })(t0);
+  });
+  const fg = $('#fishGone');
+  if (!fishGone && fg.getBoundingClientRect().top < innerHeight * .9) {
+    fishGone = 3;
+    fg.textContent = fishGone;
+    setInterval(() => {
+      fg.textContent = (++fishGone).toLocaleString('zh-CN');
+      if (fishGone > 8) $('#fishLabel').textContent = '条鱼不翼而飞 · 嫌疑人：有翅膀';
+    }, 1500);
+  }
+}
+
+/* ---------- FAQ ---------- */
+$$('.q button').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('open')));
+
+/* ---------- little things sneak into the copy ---------- */
+const sneakTargets = $$('main h2, main .sub, .card p, .rv p, .step p, .plan li, .q button, .num span').filter(el => !el.children.length && !el.closest('.reveal'));
+const sneaks = ['🐟', '🪶', '🔔', '🚲'];
+function sneak() {
+  if (Math.random() > clamp((P - .15) * 1.2, 0, .6)) return;
+  const vis = sneakTargets.filter(el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+  const el = vis[Math.floor(Math.random() * vis.length)];
+  if (!el || el.dataset.busy) return;
+  const orig = el.textContent, chars = [...orig];
+  chars[Math.floor(Math.random() * chars.length)] = sneaks[Math.floor(Math.random() * sneaks.length)];
+  el.dataset.busy = 1;
+  el.textContent = chars.join('');
+  setTimeout(() => { el.textContent = orig; delete el.dataset.busy; }, rnd(250, 500));
+}
+setInterval(sneak, 900);
+
+/* ---------- feed static ---------- */
+const fctx = $('#feedNoise').getContext('2d'), fimg = fctx.createImageData(160, 100), fbuf = new Uint32Array(fimg.data.buffer);
+function drawFeedNoise() { for (let i = 0; i < fbuf.length; i++) { const v = Math.random() * 255 | 0; fbuf[i] = 0xff000000 | v << 16 | v << 8 | v; } fctx.putImageData(fimg, 0, 0); }
+
+/* ---------- live feed: something rides through the living room ---------- */
+const feed = $('#feed'), pfig = $('#pfig'), osdCount = $('#osdCount'), feedCap = $('#feedCaption');
+let lastCap = '';
+function feedTick() {
+  const r = feed.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  drawFeedNoise();
+  const d = new Date();
+  $('#osdTime').textContent = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + hhmm(d) + ':' + pad(d.getSeconds());
+  const t = clamp((across(feed) - .3) / .42), k = clamp((t - .15) / .7);
+  const inView = t > .15 && t < .85;
+  pfig.style.left = (-35 + k * 140) + '%';
+  pfig.style.opacity = inView ? (Math.random() < .04 ? .4 : 1) : 0;
+  osdCount.textContent = inView ? '人数：1 · 鸟数：1' : '人数：1';
+  osdCount.classList.toggle('alert', inView);
+  const cap = t < .15 ? '画面中一切正常。' : t < .3 ? '检测到移动：画面左侧。' : t < .45 ? '检测到：一只……鸟？' : t < .6 ? '它在骑自行车。' : t < .85 ? '它顺手叼走了一条鱼。' : '它骑出画面了。快往下追！';
+  if (cap !== lastCap) { feedCap.textContent = cap; lastCap = cap; if (t >= .3 && t < .45) bell(); }
+}
+
+/* ---------- night: footprints and feathers ---------- */
+const night = $('#night'), prints = $('#prints');
+night.style.overflow = 'hidden';
+const foot = '<svg viewBox="0 0 40 40"><path d="M20 38 6 11q2-7 6-2l4 7 2-12q2-4 4 0l2 12 4-7q4-5 6 2Z" fill="#ffc98a"/></svg>';
+const printEls = [];
+for (let i = 0; i < 14; i++) {
+  const el = document.createElement('div');
+  el.className = 'print';
+  const x = 50 + Math.sin(i * .55) * 32 + (i % 2 ? 4 : -4);
+  el.style.cssText = 'left:' + x + '%;top:' + (3 + i * 6.8) + '%;transform:rotate(' + (180 + (i % 2 ? 12 : -12)) + 'deg)';
+  el.innerHTML = foot;
+  prints.appendChild(el); printEls.push(el);
+}
+for (let i = 0; i < 7; i++) {
+  const f = document.createElement('div');
+  f.className = 'feather'; f.textContent = '🪶';
+  f.style.cssText = 'left:' + rnd(3, 95) + '%;animation-duration:' + rnd(10, 18) + 's;animation-delay:' + rnd(-18, 0) + 's';
+  night.appendChild(f);
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .6 });
+$$('#story p').forEach(p => io.observe(p));
+setInterval(() => { const s = Math.round((Date.now() - T0) / 1000); $('#tSpent').textContent = s; $('#tMeters').textContent = Math.round(s * 4.2); }, 1000);
+function nightTick() {
+  const n = Math.floor(clamp((across(night) - .15) / .6) * printEls.length);
+  printEls.forEach((p, i) => p.classList.toggle('in', i < n));
+}
+
+/* ---------- finale: a light in the dark, then morning ---------- */
+const fin = $('#final'), cds = $$('#countdown div'), th = [.03, .14, .26, .38, .48, .58, .68];
+let lastCd = -1, revealed = false;
+function finalTick() {
+  const r = fin.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  const t = local(fin), day = clamp((t - .68) / .06);
+  $('#headlight').style.setProperty('--f', clamp(t / .64).toFixed(3));
+  $('#headlight').style.display = day >= 1 ? 'none' : '';
+  $('#day').style.setProperty('--day', day.toFixed(3));
+  let cur = -1;
+  cds.forEach((c, i) => { const on = t >= th[i] && t < th[i + 1]; c.classList.toggle('on', on); if (on) cur = i; });
+  if (cur !== lastCd) { if (cur >= 1) bell(cur >= 3 ? .5 : 1); lastCd = cur; }
+  body.classList.toggle('dawn', day > .5);
+  if (day > .5 && !revealed) { revealed = true; document.title = '🐟 惊喜！'; $('meta[name=theme-color]').content = '#6ec6ff'; fanfare(); say('是它是它！快给它一条鱼！🐟', '小暖', 400); }
+  if (t > .8) reachedEnd = true;
+}
+
+/* ---------- feed the pelican ---------- */
+let fed = 0;
+const yum = ['好吃！', '还要！', '嗝～', '它很满意。', '它决定以后每天都来。', '它的嘴还装得下。', '它开心得多蹬了两圈。'];
+$('#feedBtn').addEventListener('click', e => {
+  const pouch = $('#rider .pouch'), pr = pouch.getBoundingClientRect(), b = e.currentTarget.getBoundingClientRect();
+  const fish = document.createElement('div');
+  fish.className = 'fish'; fish.textContent = '🐟';
+  fish.style.cssText = 'position:fixed;left:' + (b.left + b.width / 2 - 14) + 'px;top:' + b.top + 'px';
+  document.body.appendChild(fish);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    fish.style.transform = 'translate(' + (pr.left + pr.width / 2 - b.left - b.width / 2) + 'px,' + (pr.top + pr.height / 2 - b.top - 14) + 'px) rotate(-200deg) scale(.6)';
+    fish.style.opacity = 0;
+  }));
+  setTimeout(() => {
+    fish.remove();
+    pouch.classList.remove('gulp'); void pouch.getBoundingClientRect(); pouch.classList.add('gulp');
+    setTimeout(() => pouch.classList.remove('gulp'), 520);
+    fed++;
+    $('#fed').textContent = '已投喂 ' + fed + ' 条 🐟 · ' + yum[(fed - 1) % yum.length];
+    gulp();
+  }, 700);
+});
+
+/* ---------- the support chat ---------- */
+const bubble = $('#bubble'), bText = $('#bubbleText'), bName = $('#bubbleName');
+let sayTimer, hideTimer;
+function say(text, name, delay = 0) {
+  clearTimeout(sayTimer); clearTimeout(hideTimer);
+  bubble.classList.remove('show');
+  sayTimer = setTimeout(() => {
+    bName.textContent = name || '小暖 · 在线客服'; bText.textContent = text; bubble.classList.add('show');
+    hideTimer = setTimeout(() => bubble.classList.remove('show'), 6500); // don't sit on top of the page
+  }, delay + 250);
+}
+$('#bubbleX').addEventListener('click', () => bubble.classList.remove('show'));
+$('#launch').addEventListener('click', () => {
+  say('正在输入…', '小暖');
+  setTimeout(() => say(lvl >= 4 ? '小暖现在没空，正在追一只鹈鹕 🏃' : '客服暂时不在线，请稍后再试～', '小暖'), 1400);
+});
+const script = [
+  [0, () => '👋 你好！我是小暖。有什么可以帮你的吗？'],
+  [.16, () => '🎁 今天下单立减 ¥200，名额有限哦～'],
+  [.3, () => '顺便问一下，你家冰箱里有鱼吗？'],
+  [.4, () => '没什么，随便问问 😊'],
+  [.5, () => '现在是 ' + hhmm(new Date()) + '。你有没有听到“叮铃铃”的声音？'],
+  [.6, () => '监控显示，它骑车出门了！'],
+  [.7, () => '它好像往你这边来了 🚲'],
+  [.8, () => '别紧张，它很友好的。准备一条鱼就行。'],
+];
+let said = -1;
+setTimeout(() => { if (said < 0) { said = 0; say(script[0][1]()); } }, 2200);
+function chatTick() {
+  if (revealed) return;
+  for (let i = script.length - 1; i > 0; i--) {
+    if (P >= script[i][0]) { if (i > said) { said = i; say(script[i][1](), '小暖 · 在线客服', 300); } break; }
+  }
+}
+
+/* ---------- sound (opt-in): a calm pad, bike bells, a happy ending ---------- */
+const audio = { on: false, ctx: null };
+function startAudio() {
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return;
+  const ctx = audio.ctx = new C(), out = audio.out = ctx.createGain();
+  out.gain.value = .0001; out.connect(ctx.destination);
+  out.gain.setTargetAtTime(.8, ctx.currentTime, .6);
+  const lp = audio.lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1600; lp.connect(out);
+  const g = audio.padGain = ctx.createGain(); g.gain.value = .045; g.connect(lp);
+  audio.pad = [261.63, 329.63, 392, 523.25].map((f, i) => { const o = ctx.createOscillator(); o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.value = f; o.connect(g); o.start(); return o; });
+  audio.nextBell = ctx.currentTime + 4;
+}
+function tone(freq, at, dur, vol, type = 'sine') {
+  if (!audio.on || !audio.ctx) return;
+  const ctx = audio.ctx, t = at || ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(audio.out); o.start(t); o.stop(t + dur + .05);
+  return o;
+}
+function bell(v = 1) { // 叮铃
+  if (!audio.on) return;
+  const t = audio.ctx.currentTime;
+  [0, .16].forEach(d => { tone(2093, t + d, .5, .12 * v); tone(3140, t + d, .3, .05 * v); });
+}
+function gulp() {
+  if (!audio.on) return;
+  const o = tone(420, 0, .25, .25);
+  o && o.frequency.exponentialRampToValueAtTime(110, audio.ctx.currentTime + .22);
+}
+function fanfare() {
+  if (!audio.on) return;
+  const t = audio.ctx.currentTime;
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, t + i * .12, .6, .14, 'triangle'));
+  tone(1318.5, t + .5, 1.2, .1, 'triangle');
+}
+function audioTick() {
+  if (!audio.on || !audio.ctx) return;
+  const now = audio.ctx.currentTime, k = clamp(P);
+  audio.lp.frequency.setTargetAtTime(revealed ? 2200 : 1600 - k * 900, now, .5);
+  if (lvl >= 3 && !revealed && now > audio.nextBell) { bell(.6); audio.nextBell = now + rnd(7, 11); }
+}
+$('#soundBtn').addEventListener('click', () => {
+  if (!audio.ctx) startAudio();
+  audio.on = !audio.on;
+  if (audio.ctx) { if (audio.on) audio.ctx.resume(); else audio.ctx.suspend(); }
+  const b = $('#soundBtn');
+  b.classList.toggle('on', audio.on); b.setAttribute('aria-pressed', audio.on);
+  b.textContent = (audio.on ? '■ ' : '♪ ') + '沉浸模式';
+});
+
+/* ---------- back to the top ---------- */
+let partied = false;
+$('#backTop').addEventListener('click', () => { reachedEnd = true; scrollTo({ top: 0, behavior: 'smooth' }); });
+
+/* ---------- main loop ---------- */
+function loop() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  P = max > 0 ? clamp(scrollY / max) : 0;
+  levelFromScroll();
+  heroTrack();
+  counters();
+  feedTick();
+  nightTick();
+  finalTick();
+  chatTick();
+  audioTick();
+  if (reachedEnd && !partied && P < .5) { partied = true; afterParty(); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
